@@ -1,0 +1,103 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   ET MARQUEE — Send us a name. Provisional design, frontend only.
+   Same white/black/red/pink palette as the landing page. Every class is
+   prefixed mqnom- (lesson from marquee-landing.css: et.css is a real,
+   full-site vendored stylesheet, and short generic class names collide
+   with rules already defined in it).
+
+   This form does not submit anywhere. There is no backend, no inbox, no
+   stored data — submitting it swaps in a client-side confirmation panel
+   only. Where a name is actually sent and who reads it first is a decision
+   for the Legal Register, not this prototype.
+   ══════════════════════════════════════════════════════════════════════════ */
+.mqnom{
+  --red:#d51131; --red-dk:#a80e27; --pink:#fdeef0; --pink-line:#f3c4cd; --pink-deep:#e88a9c;
+  --ink:#111; --body-c:#3a3a3a; --gray:#767676; --line:#e6e6e6;
+  background:#fff; color:var(--ink); width:100%; max-width:1003px; margin:0 auto; padding-bottom:70px;
+  font-family:'Montserrat',Verdana,Arial,sans-serif; box-sizing:border-box;
+}
+.mqnom a{color:var(--red);}
+.mqnom h1,.mqnom h2,.mqnom h3{font-family:'Faustina',Georgia,serif;font-weight:700;margin:0;}
+
+.mqnom-crumb{padding:22px 0 0;font-size:12px;font-weight:700;}
+.mqnom-crumb a{color:var(--red);}
+.mqnom-crumb span{color:var(--gray);}
+
+.mqnom-head{padding:22px 0 40px;border-bottom:1px solid var(--line);max-width:62ch;}
+.mqnom-eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--red);}
+.mqnom-head h1{font-size:36px;line-height:1.16;margin:14px 0 14px;}
+.mqnom-head p{font-size:15px;line-height:1.65;color:var(--body-c);}
+.mqnom-routes{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;}
+.mqnom-routes span{
+  border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:11px;
+  font-weight:700;letter-spacing:.03em;color:var(--body-c);
+}
+
+.mqnom-layout{display:grid;grid-template-columns:1fr .62fr;gap:56px;padding-top:44px;align-items:start;}
+@media(max-width:900px){.mqnom-layout{grid-template-columns:1fr;}}
+@media(max-width:1040px){.mqnom{padding-inline:16px;}}
+
+/* ── the form itself ── */
+.mqnom-form{border:1px solid var(--line);border-top:3px solid var(--ink);padding:36px;}
+.mqnom-step{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:6px;}
+.mqnom-field{margin-bottom:26px;}
+.mqnom-field label{display:block;font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:8px;}
+.mqnom-field label .mqnom-optional{font-weight:500;color:var(--gray);text-transform:none;letter-spacing:0;font-size:11.5px;}
+.mqnom-field .mqnom-hint{display:block;font-size:12px;color:var(--gray);margin-top:6px;line-height:1.5;}
+.mqnom-field input[type="text"],
+.mqnom-field input[type="email"],
+.mqnom-field select,
+.mqnom-field textarea{
+  width:100%;border:1px solid #ccc;border-radius:2px;padding:11px 13px;font-size:14px;
+  font-family:'Montserrat',Verdana,Arial,sans-serif;color:var(--ink);background:#fff;
+}
+.mqnom-field input:focus,.mqnom-field select:focus,.mqnom-field textarea:focus{
+  outline:none;border-color:var(--red);box-shadow:0 0 0 3px var(--pink);
+}
+.mqnom-field textarea{resize:vertical;min-height:84px;}
+.mqnom-row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:560px){.mqnom-row2{grid-template-columns:1fr;}}
+.mqnom-radios{display:flex;flex-direction:column;gap:10px;}
+.mqnom-radios label{
+  display:flex;align-items:flex-start;gap:10px;font-size:13.5px;font-weight:500;color:var(--body-c);
+  border:1px solid var(--line);border-radius:2px;padding:11px 13px;cursor:pointer;
+}
+.mqnom-radios input{margin-top:3px;accent-color:var(--red);}
+.mqnom-radios label:has(input:checked){border-color:var(--red);background:var(--pink);}
+
+.mqnom-submit-row{display:flex;align-items:center;gap:16px;margin-top:8px;}
+.mqnom-btn{
+  background:var(--red);color:#fff;border:none;border-radius:2px;padding:14px 26px;
+  font-size:13.5px;font-weight:700;letter-spacing:.02em;cursor:pointer;font-family:inherit;
+}
+.mqnom-btn:hover{background:var(--red-dk);}
+.mqnom-submit-note{font-size:11.5px;color:var(--gray);}
+
+/* ── confirmation panel, swapped in by JS, nothing sent anywhere ── */
+.mqnom-confirm{display:none;border:1px solid var(--line);border-top:3px solid var(--red);padding:44px 36px;text-align:center;}
+.mqnom-confirm.mqnom-show{display:block;}
+.mqnom-confirm .mqnom-tick{
+  width:46px;height:46px;border-radius:50%;background:var(--pink);color:var(--red);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:22px;font-weight:700;
+}
+.mqnom-confirm h2{font-size:24px;margin-bottom:12px;}
+.mqnom-confirm p{font-size:14px;color:var(--body-c);line-height:1.65;max-width:44ch;margin:0 auto;}
+.mqnom-confirm .mqnom-name{color:var(--red);font-weight:700;}
+
+/* ── sidebar: how it works + prototype notice ── */
+.mqnom-side{display:flex;flex-direction:column;gap:26px;}
+.mqnom-box{border:1px solid var(--line);padding:24px 26px;}
+.mqnom-box h3{font-size:15px;margin-bottom:14px;}
+.mqnom-box ol{margin:0;padding:0;counter-reset:mqnom-c;}
+.mqnom-box ol li{
+  list-style:none;counter-increment:mqnom-c;position:relative;padding-left:30px;margin-bottom:14px;
+  font-size:13px;line-height:1.55;color:var(--body-c);
+}
+.mqnom-box ol li:last-child{margin-bottom:0;}
+.mqnom-box ol li:before{
+  content:counter(mqnom-c);position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;
+  background:var(--ink);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;
+}
+.mqnom-box.mqnom-proto{background:var(--pink);border-color:var(--pink-line);}
+.mqnom-box.mqnom-proto h3{color:var(--red-dk);}
+.mqnom-box.mqnom-proto p{font-size:12.5px;line-height:1.6;color:#6a3540;margin:0;}

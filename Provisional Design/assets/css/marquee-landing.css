@@ -1,0 +1,178 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   ET MARQUEE — landing / IP hub. Provisional design.
+   Content and layout follow the Marquee-Homepage-Site build (hero, four-list
+   colonnade, three gates, the record, the letter, footer) — recoloured into
+   the Economic Times palette: white ground, black type, red for accent,
+   a soft pink as the secondary tint. No gold, no plum — those belonged to
+   the standalone dark treatment, not this one.
+
+   Every class below is prefixed mqland- (no bare/short names like .ph,
+   .meta, .kind, .sub, .k, .mast, .et, .note) — et.css is a real, full-site
+   vendored stylesheet and short generic class names collide with rules
+   already defined in it, which is what caused the broken layout the first
+   time this page was built. Prefixing everything is the fix.
+   ══════════════════════════════════════════════════════════════════════════ */
+.mqland{
+  --red:#d51131; --red-dk:#a80e27; --pink:#fdeef0; --pink-line:#f3c4cd; --pink-deep:#e88a9c;
+  --ink:#111; --body-c:#3a3a3a; --gray:#767676; --line:#e6e6e6;
+  background:#fff; color:var(--ink); width:100%; max-width:1003px; margin:0 auto;
+  font-family:'Montserrat',Verdana,Arial,sans-serif; box-sizing:border-box;
+}
+.mqland a{color:inherit;text-decoration:none;}
+.mqland .mqland-band{padding-block:64px;}
+.mqland .mqland-eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--red);}
+.mqland h1,.mqland h2,.mqland h3{font-family:'Faustina',Georgia,serif;font-weight:700;margin:0;}
+.mqland .mqland-pill{
+  display:inline-flex;align-items:center;gap:8px;border-radius:2px;padding:13px 24px;
+  font-size:12.5px;font-weight:700;letter-spacing:.02em;
+}
+.mqland .mqland-pill.mqland-solid{background:var(--red);color:#fff;}
+.mqland .mqland-pill.mqland-solid:hover{background:var(--red-dk);}
+.mqland .mqland-pill.mqland-ghost{border:1px solid var(--ink);color:var(--ink);}
+.mqland .mqland-pill.mqland-ghost:hover{background:var(--ink);color:#fff;}
+.mqland .mqland-red-text{color:var(--red) !important;}
+
+/* ── hero ── */
+.mqland-hero{text-align:center;padding:64px 0 56px;border-bottom:1px solid var(--line);}
+.mqland-hero h1{font-size:44px;line-height:1.16;letter-spacing:-.01em;margin:16px 0 20px;}
+.mqland-hero h1 em{font-style:italic;color:var(--red);}
+.mqland-hero p.mqland-stand{font-size:16px;line-height:1.65;color:var(--body-c);max-width:56ch;margin:0 auto 30px;}
+.mqland-acts{display:flex;gap:12px;justify-content:center;}
+
+/* ── colonnade ── */
+.mqland-colhead{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:26px;}
+.mqland-colhead h2{font-size:26px;}
+.mqland-colonnade{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.mqland-arch{
+  position:relative;display:block;border:1px solid var(--line);border-top:3px solid var(--ink);
+  transition:border-color .25s,transform .25s;
+}
+.mqland-arch:hover{border-top-color:var(--red);transform:translateY(-4px);}
+.mqland-arch .mqland-ph{
+  aspect-ratio:3/4;background:linear-gradient(150deg,var(--pink) 0%,#fff 72%);
+  display:flex;align-items:flex-end;padding:14px;position:relative;overflow:hidden;
+  border-bottom:1px solid var(--pink-line);
+}
+.mqland-arch .mqland-kind{
+  position:relative;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red-dk);
+  background:#fff;border:1px solid var(--pink-line);padding:3px 7px;
+}
+
+/* A-List: a mosaic of the real, already-published honoree photos */
+.mqland-ph.mqland-mosaic{
+  background:var(--ink);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;
+  padding:0;gap:1px;border-bottom:none;
+}
+.mqland-ph.mqland-mosaic img{width:100%;height:100%;object-fit:cover;filter:grayscale(.15);display:block;}
+.mqland-ph.mqland-mosaic .mqland-kind{position:absolute;left:14px;bottom:14px;z-index:2;}
+.mqland-ph.mqland-mosaic:after{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(to top,rgba(17,17,17,.75) 0%,rgba(17,17,17,0) 42%);
+}
+
+/* 35 Under 35: a designed numeral, not a photo — nobody is published on this
+   list yet, so nothing here should look like it's showing a real person */
+.mqland-ph.mqland-editorial{
+  background:linear-gradient(150deg,var(--pink) 0%,#fff 72%);
+  display:flex;align-items:center;justify-content:center;border-bottom:none;
+}
+.mqland-ph.mqland-editorial .mqland-big35{
+  font-family:'Faustina',Georgia,serif;font-weight:700;font-size:104px;line-height:1;
+  color:transparent;-webkit-text-stroke:2px var(--red);
+  position:relative;
+}
+.mqland-ph.mqland-editorial .mqland-kind{position:absolute;left:14px;bottom:14px;z-index:2;}
+
+/* Matriarchs / Made In Series: nothing published, so the frame stays a
+   plain rectangle, same dashed-placeholder language used on the ET
+   homepage mock, not a designed treatment implying content exists */
+.mqland-ph.mqland-empty{
+  background:#f6f6f6;border:1px dashed #ccc;border-bottom:1px dashed #ccc;display:flex;align-items:center;justify-content:center;
+  padding:14px;
+}
+.mqland-ph.mqland-empty .mqland-soon{
+  font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#999;
+}
+.mqland-ph.mqland-empty .mqland-shut{position:absolute;top:12px;right:12px;}
+.mqland-ph.mqland-empty .mqland-kind{position:absolute;left:14px;bottom:14px;z-index:2;}
+.mqland-arch .mqland-shut{
+  position:absolute;top:12px;right:12px;z-index:2;font-size:8px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:#fff;background:var(--ink);padding:4px 8px;border-radius:2px;
+}
+.mqland-arch .mqland-meta{padding:16px;}
+.mqland-arch .mqland-ipmark{font-size:20px;font-weight:700;font-family:'Faustina',Georgia,serif;color:var(--ink);}
+.mqland-arch .mqland-ipmark .mqland-accent{color:var(--red);}
+.mqland-arch .mqland-sub{display:block;font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);margin-top:2px;}
+.mqland-arch .mqland-say{
+  margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;line-height:1.5;color:var(--body-c);min-height:3.2em;
+}
+@media(max-width:900px){.mqland-colonnade{grid-template-columns:1fr 1fr;}}
+
+/* ── pinned purpose — the one black band, deliberately ── */
+.mqland-pinned{
+  background:var(--ink);color:#fff;text-align:center;padding:56px 60px;
+}
+.mqland-pinned p.mqland-eyebrow{color:var(--pink-deep);}
+.mqland-pinned b{
+  display:block;margin-top:16px;font-family:'Faustina',Georgia,serif;font-weight:700;font-size:26px;line-height:1.35;max-width:760px;margin-inline:auto;
+}
+.mqland-pinned b em{font-style:italic;color:var(--pink-deep);}
+
+/* ── three gates ── */
+.mqland-gates{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-block:1px solid var(--line);}
+.mqland-gate{background:#fff;padding:34px 30px;}
+.mqland-gate .mqland-k{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red);}
+.mqland-gate b{display:block;margin-top:16px;font-family:'Faustina',Georgia,serif;font-weight:700;font-size:22px;line-height:1.28;}
+.mqland-gate small{display:block;margin-top:12px;font-size:12.5px;line-height:1.6;color:var(--gray);}
+@media(max-width:820px){.mqland-gates{grid-template-columns:1fr;}}
+
+/* ── the record ── */
+.mqland-split{display:grid;grid-template-columns:.85fr 1fr;gap:50px;align-items:stretch;}
+.mqland-etpanel{border:1px solid var(--line);border-top:3px solid var(--red);padding:32px;display:flex;flex-direction:column;gap:22px;}
+.mqland-etpanel .mqland-mast{display:flex;align-items:center;gap:10px;padding-bottom:18px;border-bottom:1px solid var(--line);}
+.mqland-etpanel .mqland-mast .mqland-et{background:var(--red);color:#fff;font-weight:700;font-size:16px;padding:5px 7px;border-radius:2px;}
+.mqland-etpanel .mqland-mast div b{display:block;font-size:15px;}
+.mqland-etpanel .mqland-mast div span{display:block;font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);margin-top:2px;}
+.mqland-etpanel .mqland-k{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:8px;}
+.mqland-etpanel p{font-size:13.5px;line-height:1.65;color:var(--body-c);}
+.mqland-etpanel .mqland-vision{font-family:'Faustina',Georgia,serif;font-size:19px;font-weight:700;line-height:1.35;color:var(--ink);}
+.mqland-etpanel .mqland-vision em{font-style:italic;color:var(--red);}
+.mqland-etpanel .mqland-foot-note{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--gray);}
+
+.mqland-claim{font-family:'Faustina',Georgia,serif;font-weight:700;font-size:32px;line-height:1.18;max-width:22ch;}
+.mqland-claim em{font-style:italic;color:var(--red);}
+.mqland-ledger{margin-top:26px;}
+.mqland-ledger li{display:flex;gap:16px;padding-block:13px;border-top:1px solid var(--line);font-size:14px;color:var(--body-c);list-style:none;}
+.mqland-ledger li:first-child{border-top:0;}
+.mqland-ledger li b{flex:none;width:88px;font-weight:700;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);}
+@media(max-width:900px){.mqland-split{grid-template-columns:1fr;}}
+
+/* ── invite ── */
+.mqland-invite{text-align:center;padding:60px 0;border-top:1px solid var(--line);}
+.mqland-invite .mqland-k{color:var(--red);}
+.mqland-invite h2{font-size:28px;margin-top:14px;}
+.mqland-invite p.mqland-invite-sub{font-size:14px;color:var(--body-c);max-width:52ch;margin:12px auto 22px;line-height:1.6;}
+.mqland-invite .mqland-note{
+  display:inline-block;border:1px dashed var(--pink-line);background:var(--pink);color:var(--red-dk);
+  font-size:11px;font-weight:700;letter-spacing:.04em;padding:10px 18px;
+}
+
+/* ── footer ── */
+.mqland-foot{padding:44px 0 40px;border-top:1px solid var(--ink);display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;}
+.mqland-foot h4{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);margin:0 0 14px;}
+.mqland-foot ul{margin:0;padding:0;}
+.mqland-foot li{list-style:none;margin-bottom:9px;font-size:13px;}
+.mqland-foot li a:hover{color:var(--red);}
+.mqland-foot .mqland-fine{grid-column:1/-1;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--gray);}
+@media(max-width:820px){.mqland-foot{grid-template-columns:1fr 1fr;}}
+
+@media(max-width:1040px){
+  .mqland{padding-inline:16px;}
+  .mqland-pinned{padding:56px 20px;}
+  .mqland-foot{padding-inline:16px;box-sizing:border-box;}
+}
+@media(max-width:560px){
+  .mqland-colonnade{grid-template-columns:1fr;}
+  .mqland-hero h1{font-size:32px;}
+  .mqland-acts{flex-direction:column;align-items:stretch;}
+}
